@@ -1,0 +1,13 @@
+.pio/
+.vscode/
+__pycache__/
+*.py[cod]
+*.log
+.env
+.env.*
+firmware/sdkconfig.esp32dev*
+firmware/sdkconfig.old
+firmware/get-platformio.py
+firmware/system-install/
+firmware/system-install*/
+build/

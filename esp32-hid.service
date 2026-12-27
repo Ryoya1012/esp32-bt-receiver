@@ -1,0 +1,24 @@
+[Unit]
+Description=ESP32 Bluetooth HID keyboard and mouse
+After=systemd-modules-load.service
+Before=display-manager.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@USER@
+SupplementaryGroups=dialout input
+Environment=ESP32_PORT=/dev/serial/by-id/usb-1a86_USB_Serial-if00-port0
+Environment=ESP32_JIS_MOZC=session
+ExecStart=/usr/bin/python3 -I -u /usr/local/lib/esp32-hid/uinput_bridge.py ${ESP32_PORT}
+Restart=always
+RestartSec=3s
+TimeoutStopSec=5s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+[Unit]
+Description=Switch Mozc mode for the ESP32 JIS keyboard
+Requisite=graphical-session.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -I /usr/local/lib/esp32-hid/uinput_bridge.py --toggle-mozc
+TimeoutStartSec=3s
